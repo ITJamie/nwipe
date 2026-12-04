@@ -2,6 +2,17 @@
 #include "ANSI-color-codes.h"
 
 /* clang-format off */
+#ifdef HAVE_HOTPLUG
+#define HOTPLUG_HELP \
+    BHCYN \
+    "      --hotplug\n" reset \
+    "        Watch for newly inserted block devices and wipe them automatically.\n" \
+    "        Disks present when nwipe starts are ignored. This mode implies\n" \
+    "        --autonuke, --nogui and --nowait.\n\n"
+#else
+#define HOTPLUG_HELP ""
+#endif
+
 void display_help()
 {
     /************************************************
@@ -41,11 +52,7 @@ void display_help()
     "        If no devices have been specified on the command line, starts wiping\n" \
     "        all devices immediately. If devices have been specified, starts wiping\n" \
     "        only those specified devices immediately.\n\n" \
-    BHCYN \
-    "      --hotplug\n" reset \
-    "        Watch for newly inserted block devices and wipe them automatically.\n" \
-    "        Disks present when nwipe starts are ignored. This mode implies\n" \
-    "        --autonuke, --nogui and --nowait.\n\n" \
+    HOTPLUG_HELP \
     BHCYN \
     "      --autopoweroff\n" reset \
     "        Power off system on completion of wipe delayed for one minute. During\n" \

@@ -53,7 +53,9 @@ typedef struct
 {
     int force;  // Allow wiping of busy/mounted devices (0 = no, 1 = yes)
     int autonuke;  // Do not prompt the user for confirmation when set.
+#ifdef HAVE_HOTPLUG
     int hotplug;  // Watch for newly inserted disks and wipe them automatically.
+#endif
     int autopoweroff;  // Power off on completion of wipe
     int noblank;  // Do not perform a final blanking pass.
     int nousb;  // Do not show or wipe any USB devices.

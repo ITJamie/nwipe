@@ -1,5 +1,8 @@
 # Hotplug disk wiping
 
+Hotplug support is disabled in default builds. Build with
+`./configure --enable-hotplug` to make the `--hotplug` option available.
+
 `--hotplug` starts a Linux command-line session that automatically wipes
 newly inserted disks using the configured wipe method. Use it only on a
 dedicated wipe station. The option implies `--autonuke`, `--nogui`, and
@@ -32,7 +35,8 @@ after each log line.
 
 ## Test coverage
 
-- `make check` covers device-path parsing, partition detection, and the
+- CI verifies the default build rejects `--hotplug`. In an enabled build,
+  `make check` covers device-path parsing, partition detection, and the
   single-job admission policy.
 - The amd64 GitHub Actions job boots a Debian kernel in QEMU, waits for
   the baseline snapshot, and hot-adds a randomized 32 MiB disk image. It

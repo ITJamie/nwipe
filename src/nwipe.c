@@ -40,7 +40,9 @@
 #include "gui.h"
 #include "temperature.h"
 #include "miscellaneous.h"
+#ifdef HAVE_HOTPLUG
 #include "hotplug.h"
+#endif
 
 #include <sys/ioctl.h> /* FIXME: Twice Included */
 #include <sys/shm.h>
@@ -513,6 +515,7 @@ int main( int argc, char** argv )
         }
     }
 
+#ifdef HAVE_HOTPLUG
     if( nwipe_options.hotplug )
     {
         if( nwipe_optind != argc )
@@ -526,6 +529,7 @@ int main( int argc, char** argv )
         check_for_autopoweroff();
         return return_status;
     }
+#endif
 
     if( nwipe_optind == argc )
     {

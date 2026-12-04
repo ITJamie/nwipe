@@ -25,6 +25,16 @@ PKG_CHECK_MODULES([PARTED],    [libparted])
 AC_SEARCH_LIBS([pthread_create], [pthread], [], [AC_MSG_ERROR([pthread development library not found])])
 AC_SEARCH_LIBS([clock_gettime], [rt])
 
+# Disk hotplug support.
+AC_ARG_ENABLE([hotplug],
+  [AS_HELP_STRING([--enable-hotplug], [Build automatic wiping of newly inserted disks (default: no)])],
+  [], [enable_hotplug=no])
+AS_CASE(["$enable_hotplug"],
+  [yes], [AC_DEFINE([HAVE_HOTPLUG], [1], [Define if hotplug wipe mode is enabled])],
+  [no], [],
+  [AC_MSG_ERROR([--enable-hotplug accepts only yes or no])])
+AM_CONDITIONAL([HAVE_HOTPLUG], [test "x$enable_hotplug" = xyes])
+
 # NVMe secure erase support.
 AC_ARG_WITH([libnvme],
   [AS_HELP_STRING([--without-libnvme], [Build without NVMe secure erase support])],
@@ -104,6 +114,7 @@ AS_ECHO(["    CXXFLAGS ...................... $CXXFLAGS"])
 AS_ECHO(["    CPPFLAGS ...................... $CPPFLAGS"])
 AS_ECHO(["    LDFLAGS ....................... $LDFLAGS"])
 AS_ECHO([""])
+AS_ECHO(["    Disk hotplug .................. $enable_hotplug"])
 AS_ECHO(["    NVMe secure erase ............. $have_libnvme"])
 AS_IF([test "x$have_libnvme" = xyes], [
   AS_ECHO(["      libnvme version ............. $libnvme_version"])

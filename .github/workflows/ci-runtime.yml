@@ -49,6 +49,16 @@ jobs:
       - name: Run deterministic unit tests
         run: make check
 
+      - name: Verify the default build rejects hotplug
+        run: |
+          # Keep --help last so a regression cannot start a wipe.
+          if output="$(sudo ./src/nwipe --autonuke --hotplug --help 2>&1)"; then
+            echo "Error: default build accepted --hotplug"
+            exit 1
+          fi
+          printf '%s\n' "$output"
+          printf '%s\n' "$output" | grep -Fx 'Error: --hotplug is unavailable in this build. Rebuild with --enable-hotplug.'
+
       - name: Run CLI unit smoke test (executes nwipe --nogui)
         run: |
           chmod +x tests/ci/loopback_e2e.sh
@@ -175,10 +185,13 @@ jobs:
         run: ./autogen.sh
 
       - name: Configure
-        run: ./configure CFLAGS='-O0 -g -Wall -Wextra' CXXFLAGS='-O0 -g -Wall -Wextra'
+        run: ./configure --enable-hotplug CFLAGS='-O0 -g -Wall -Wextra' CXXFLAGS='-O0 -g -Wall -Wextra'
 
       - name: Build
         run: make -j"$(nproc)"
+
+      - name: Run deterministic unit tests
+        run: make check
 
       - name: Run QEMU hotplug integration test
         timeout-minutes: 10
